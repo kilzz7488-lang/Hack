@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>WATESXPLOIT - DEFACED</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', 'Segoe UI', monospace;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Efek glitch background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.03) 0px,
+                rgba(0, 255, 0, 0.1) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+            animation: scan 8s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(20px); }
+        }
+        
+        /* Matrix rain effect */
+        .matrix {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: #0f0;
+            font-size: 20px;
+            line-height: 1;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            opacity: 0.1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .matrix span {
+            animation: matrixFall 10s linear infinite;
+            display: inline-block;
+        }
+        
+        @keyframes matrixFall {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(1000%); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border: 3px solid #00ff00;
+            border-radius: 60px;
+            padding: 50px 40px;
+            box-shadow: 0 0 50px #00ff00, 0 0 100px #00ff00 inset;
+            text-align: center;
+        }
+        
+        /* Logo bulat */
+        .logo-container {
+            margin-bottom: 30px;
+        }
+        
+        .logo-circle {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #00ff00;
+            box-shadow: 0 0 40px #00ff00, 0 0 80px #00ff00 inset;
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 40px #00ff00; }
+            50% { box-shadow: 0 0 80px #00ff00, 0 0 120px #00ff00; }
+            100% { box-shadow: 0 0 40px #00ff00; }
+        }
+        
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Teks utama */
+        .main-text {
+            margin: 40px 0;
+        }
+        
+        .main-text h1 {
+            font-size: 4rem;
+            color: #00ff00;
+            text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00, 5px 5px 0 #003300;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: glitch 3s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: skew(0deg); }
+            2% { transform: skew(2deg); }
+            4% { transform: skew(-2deg); }
+            6% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+        
+        .main-text h2 {
+            font-size: 2.5rem;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+        
+        .main-text .sub {
+            font-size: 1.8rem;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin: 20px 0;
+            border-top: 2px solid #00ff00;
+            border-bottom: 2px solid #00ff00;
+            padding: 15px 0;
+        }
+        
+        /* Pesan */
+        .message {
+            font-size: 1.5rem;
+            color: #00ff00;
+            margin: 40px 0;
+            line-height: 2;
+            text-shadow: 0 0 8px #00ff00;
+        }
+        
+        .message p {
+            margin: 15px 0;
+        }
+        
+        .message .big {
+            font-size: 2rem;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        /* Warning */
+        .warning {
+            background: #003300;
+            border: 2px solid #00ff00;
+            border-radius: 50px;
+            padding: 20px;
+            margin: 30px 0;
+            color: #00ff00;
+            font-size: 1.2rem;
+            box-shadow: 0 0 30px #00ff00 inset;
+        }
+        
+        .warning span {
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            color: #00ff00;
+            font-size: 1rem;
+            margin-top: 30px;
+            border-top: 2px solid #00ff00;
+            padding-top: 20px;
+            opacity: 0.8;
+        }
+        
+        .footer .signature {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 10px;
+        }
+        
+        /* Terminal style */
+        .terminal {
+            text-align: left;
+            background: #001000;
+            border: 2px solid #00ff00;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            box-shadow: 0 0 30px #00ff00 inset;
+        }
+        
+        .terminal-line {
+            margin: 8px 0;
+        }
+        
+        .terminal-prompt {
+            color: #00ff00;
+            font-weight: bold;
+        }
+        
+        .terminal-cursor {
+            animation: blinkCursor 1s infinite;
+        }
+        
+        @keyframes blinkCursor {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 30px 20px; }
+            .main-text h1 { font-size: 2.5rem; }
+            .main-text h2 { font-size: 1.8rem; }
+            .main-text .sub { font-size: 1.3rem; }
+            .logo-circle { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix effect sederhana -->
+    <div class="matrix" id="matrix"></div>
+    
+    <div class="container">
+        <!-- LOGO BULAT (wates.jpg) -->
+        <div class="logo-container">
+            <div class="logo-circle">
+                <!-- GANTI SRC DENGAN GAMBAR LO -->
+                <img src="wates.jpg" alt="WATES" onerror="this.src='https://via.placeholder.com/180x180?text=WATES'">
+            </div>
+        </div>
+        
+        <!-- TEKS UTAMA -->
+        <div class="main-text">
+            <h1>⚠️ HACKED ⚠️</h1>
+            <h2>website telah kami retas</h2>
+            <div class="sub">WATESXPLOIT NEW ERA</div>
+        </div>
+        
+        <!-- PESAN -->
+        <div class="message">
+            <p class="big">benerin lagi keamanan nya pak</p>
+            <p>jangan sampai ada celah XSS / deface</p>
+            <p>sekarang tau rasa kan?</p>
+        </div>
+        
+        <!-- WARNING BOX -->
+        <div class="warning">
+            <span>💀 SYSTEM BREACH 💀</span>
+            Keamanan website anda sangat lemah!<br>
+            Banyak celah XSS dan SQL injection ditemukan.<br>
+            Segera perbaiki sebelum diretas lebih parah.
+        </div>
+        
+        <!-- TERMINAL SIMULASI -->
+        <div class="terminal">
+            <div class="terminal-line"><span class="terminal-prompt">root@wates:~$</span> nmap -sV target.com</div>
+            <div class="terminal-line">> Port 80 open - Apache 2.4.54</div>
+            <div class="terminal-line">> Port 443 open - OpenSSL 1.1.1</div>
+            <div class="terminal-line">> Found vulnerability: XSS in search.php</div>
+            <div class="terminal-line"><span class="terminal-prompt">root@wates:~$</span> python3 exploit.py --xss target.com</div>
+            <div class="terminal-line">> Exploit successful! Payload injected.</div>
+            <div class="terminal-line">> Access gained as admin <span class="terminal-cursor">█</span></div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="signature">WATESXPLOIT</div>
+            © 2025 - Hacking is not crime, it's art<br>
+            Defaced by Kilzz | NEW ERA
+        </div>
+    </div>
+    
+    <script>
+        // Matrix effect sederhana
+        function createMatrix() {
+            let matrix = document.getElementById('matrix');
+            let chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            let html = '';
+            
+            for (let i = 0; i < 30; i++) {
+                let col = '';
+                for (let j = 0; j < 20; j++) {
+                    col += chars[Math.floor(Math.random() * chars.length)];
+                }
+                html += `<span style="animation-delay: ${Math.random() * 5}s; margin-left: ${Math.random() * 100}%;">${col}</span>`;
+            }
+            
+            matrix.innerHTML = html;
+        }
+        
+        createMatrix();
+    </script>
+</body>
+  </html>
